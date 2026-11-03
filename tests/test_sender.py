@@ -316,6 +316,8 @@ ROOT_DIR = __import__("pathlib").Path(__file__).resolve().parent.parent
 def test_portfolio_follows_the_first_message_without_using_the_daily_limit(conn, listas, rules, tmp_path):
     tset = _portfolio_templates(tmp_path)
     _approved_queue(conn, listas, tset, rules, 2)
+    conn.execute("UPDATE fila SET texto = 'Oi! Sou o Lucas. Posso te mandar um exemplo?'")   # sem pedir o portfólio
+    conn.commit()
     client = FakeWa()
     report = _run(conn, client, rules, VirtualClock(MONDAY_9), wait_next_day=True, templates=tset,
                   portfolio_apos_primeira=True)
