@@ -119,6 +119,15 @@ def test_manual_registration(conn, listas):
         register_referral(conn, lead, "(14) 3761-1929", nome=None, now=NOW)
 
 
+def test_referred_lead_inherits_the_site_situation_of_the_business(conn, listas):
+    lead = _lead(conn, listas)
+    conn.execute("UPDATE leads SET oferta = 'tem_site', site = 'https://exemplo.com.br/' WHERE id = ?", (lead,))
+    conn.commit()
+    (new_id,) = register_referral(conn, lead, "14 99712-3456", nome="Rafael", now=NOW)
+    row = conn.execute("SELECT oferta, site FROM leads WHERE id = ?", (new_id,)).fetchone()
+    assert (row["oferta"], row["site"]) == ("tem_site", "https://exemplo.com.br/")
+
+
 # ---------- fila e mensagem ----------
 
 def test_referred_lead_goes_first_with_its_own_text(conn, listas, rules):

@@ -79,12 +79,14 @@ def register_referral(conn: sqlite3.Connection, referrer_id: int, raw_number: st
     with db.tx(conn):
         conn.execute(
             "INSERT INTO leads (chave, nome, categoria, endereco, cidade, telefone_raw, telefone, busca, oferta, status, "
-            "criado_em, atualizado_em, pais, idioma, fuso, nicho, indicado_por, contato_nome, presenca_checada_em) "
-            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            "criado_em, atualizado_em, pais, idioma, fuso, nicho, indicado_por, contato_nome, presenca_checada_em, "
+            "site, site_problemas, site_sinais, site_checado_em) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             (key, f"{contato or 'Responsável'} ({origem})", referrer["categoria"], referrer["endereco"],
-             referrer["cidade"], raw_number, number, f"indicação de {referrer['nome']}", SEM_SITE, db.NOVO,
+             referrer["cidade"], raw_number, number, f"indicação de {referrer['nome']}", referrer["oferta"] or SEM_SITE, db.NOVO,
              stamp, stamp, referrer["pais"], referrer["idioma"], referrer["fuso"], referrer["nicho"], referrer_id,
-             contato, stamp),
+             contato, stamp, referrer["site"], referrer["site_problemas"], referrer["site_sinais"],
+             referrer["site_checado_em"]),
         )
         new_id = conn.execute("SELECT id FROM leads WHERE chave = ?", (key,)).fetchone()["id"]
     return [new_id]
