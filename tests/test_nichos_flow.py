@@ -198,8 +198,8 @@ def test_niche_report_lists_stock_sent_human_replies(conn, listas, cat):
     ("Faça seu pedido https://delivery.marcomapa.com/x", False),
     ("Agradecemos sua mensagem. Responderemos em sequência", False),
     ("Nosso atendimento é exclusivamente presencial garantindo a qualidade", False),
-    ("PENSOU NO DELIVERY ➡️ PALÁCIO DO SORVETE EXPRESS 14996302122 loja 2. Na loja 1 NÃO FAZEMOS ENTREGAS", False),
-    ("Bem vindo ao atendimento Tio Toko, faça seu pedido utilizando o link", False),
+    ("PENSOU NO DELIVERY ➡️ SORVETERIA EXEMPLO EXPRESS 14999990000 loja 2. Na loja 1 NÃO FAZEMOS ENTREGAS", False),
+    ("Bem vindo ao atendimento Tio Exemplo, faça seu pedido utilizando o link", False),
 ])
 def test_is_human_reply(text, human):
     from prospector.replies import is_human_reply

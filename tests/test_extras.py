@@ -51,8 +51,8 @@ def test_pix_matches_banco_central_example():
 
 
 def test_pix_with_amount_and_accents():
-    code = pix.payload("lucas@exemplo.com", "Lucas Gabriel da Conceição Silva", "São Paulo", 300_50, txid="P-12")
-    assert "5406300.50" in code and "5925Lucas Gabriel da Conceica" in code and "6009Sao Paulo" in code
+    code = pix.payload("lucas@exemplo.com", "Maria Exemplo da Conceição Silva", "São Paulo", 300_50, txid="P-12")
+    assert "5406300.50" in code and "5925Maria Exemplo da Conceica" in code and "6009Sao Paulo" in code
     assert "0503P12" in code
     assert code[-4:] == pix.crc16(code[:-4])
 

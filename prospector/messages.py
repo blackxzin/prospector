@@ -316,7 +316,7 @@ def _overlay(base: dict[str, Any], extra: Mapping[str, Any]) -> dict[str, Any]:
 def clean_name(name: str, cidade: str | None = None) -> str:
     """'Pizzaria Bella Itaí - Delivery | Centro' -> 'Pizzaria Bella Itaí'.
 
-    Com `cidade`, tira a cidade do fim do nome ('Yaki Burguer Itai' -> 'Yaki Burguer'),
+    Com `cidade`, tira a cidade do fim do nome ('Teste Burguer Itai' -> 'Teste Burguer'),
     desde que sobrem pelo menos duas palavras ('Pizzaria Itaí' fica como está)."""
     out = _NAME_SUFFIX.sub("", name.strip())
     out = _PARENS.sub(" ", out)

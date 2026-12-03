@@ -16,10 +16,10 @@ NOW = local_dt(2026, 10, 19, 8, 30)
 DDG_HTML = """
 <div class="result results_links results_links_deep web-result">
   <h2 class="result__title">
-    <a rel="nofollow" class="result__a" href="https://www.instagram.com/pizzaria_antonia_/">Pizzaria Antônia - Instagram</a>
+    <a rel="nofollow" class="result__a" href="https://www.instagram.com/pizzaria_ficticia_/">Pizzaria Fictícia - Instagram</a>
   </h2>
-  <a class="result__url" href="https://www.instagram.com/pizzaria_antonia_/">www.instagram.com/pizzaria_antonia_/</a>
-  <a class="result__snippet" href="https://www.instagram.com/pizzaria_antonia_/"><b>Pizzaria</b> em Itaí</a>
+  <a class="result__url" href="https://www.instagram.com/pizzaria_ficticia_/">www.instagram.com/pizzaria_ficticia_/</a>
+  <a class="result__snippet" href="https://www.instagram.com/pizzaria_ficticia_/"><b>Pizzaria</b> em Itaí</a>
 </div>
 <div class="result">
   <h2 class="result__title"><a class="result__a" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fexemplo.com.br%2Fx&rut=1">Outro</a></h2>
@@ -43,14 +43,14 @@ def _verificador(listas, buscar_fn):
 
 def test_parse_reads_result_urls_titles_and_unwraps_redirects():
     res = presenca.parse_resultados(DDG_HTML)
-    assert [r.url for r in res] == ["https://www.instagram.com/pizzaria_antonia_/", "https://exemplo.com.br/x"]
-    assert "Pizzaria Antônia" in res[0].titulo and "Itaí" in res[0].trecho
+    assert [r.url for r in res] == ["https://www.instagram.com/pizzaria_ficticia_/", "https://exemplo.com.br/x"]
+    assert "Pizzaria Fictícia" in res[0].titulo and "Itaí" in res[0].trecho
 
 
 def test_buscar_uses_fake_fetch_and_sends_name_and_city():
     seen = []
-    res = presenca.buscar("Pizzaria Antônia", "Itaí", fetch=lambda q: seen.append(q) or DDG_HTML)
-    assert seen == ["Pizzaria Antônia Itaí"]
+    res = presenca.buscar("Pizzaria Fictícia", "Itaí", fetch=lambda q: seen.append(q) or DDG_HTML)
+    assert seen == ["Pizzaria Fictícia Itaí"]
     assert len(res) == 2
 
 
@@ -62,8 +62,8 @@ def test_buscar_raises_on_network_error():
 
 
 def test_instagram_makes_lead_so_social(conn, listas):
-    lead = _lead(conn, listas, title="Pizzaria Antônia")
-    ig = Resultado("https://www.instagram.com/pizzaria_antonia_/", "Pizzaria Antônia (@pizzaria_antonia_)")
+    lead = _lead(conn, listas, title="Pizzaria Fictícia")
+    ig = Resultado("https://www.instagram.com/pizzaria_ficticia_/", "Pizzaria Fictícia (@pizzaria_ficticia_)")
     assert _verificador(listas, _fixo(ig))(conn, lead) is True
     row = db.get_lead(conn, lead["id"])
     assert row["oferta"] == "so_social" and row["site"] == ig.url
@@ -71,8 +71,8 @@ def test_instagram_makes_lead_so_social(conn, listas):
 
 
 def test_anota_ai_with_city_discards_lead(conn, listas):
-    lead = _lead(conn, listas, title="Pizzaria Antônia")
-    anota = Resultado("https://pedido.anota.ai/loja/pizzaria-antonia", "Pizzaria Antônia - Itaí", "Peça já")
+    lead = _lead(conn, listas, title="Pizzaria Fictícia")
+    anota = Resultado("https://pedido.anota.ai/loja/pizzaria-ficticia", "Pizzaria Fictícia - Itaí", "Peça já")
     _verificador(listas, _fixo(anota))(conn, lead)
     row = db.get_lead(conn, lead["id"])
     assert row["status"] == db.DESCARTADO
@@ -80,17 +80,17 @@ def test_anota_ai_with_city_discards_lead(conn, listas):
 
 
 def test_robot_menu_without_city_only_annotates(conn, listas):
-    lead = _lead(conn, listas, title="Armando Lanches")
-    wm = Resultado("https://whatsmenu.com.br/armandolanches1", "Armando Lanches - WhatsMenu", "Faça seu pedido")
+    lead = _lead(conn, listas, title="Fulano Lanches")
+    wm = Resultado("https://whatsmenu.com.br/fulanolanches1", "Fulano Lanches - WhatsMenu", "Faça seu pedido")
     _verificador(listas, _fixo(wm))(conn, lead)
     row = db.get_lead(conn, lead["id"])
     assert row["status"] == db.NOVO and row["oferta"] == "sem_site"
-    assert "whatsmenu.com.br/armandolanches1" in row["motivo"]
+    assert "whatsmenu.com.br/fulanolanches1" in row["motivo"]
 
 
 def test_ifood_listing_does_not_discard(conn, listas):
-    lead = _lead(conn, listas, title="Pizzaria Antônia")
-    ifood = Resultado("https://www.ifood.com.br/delivery/itai-sp/pizzaria-antonia-centro/abc", "Pizzaria Antônia")
+    lead = _lead(conn, listas, title="Pizzaria Fictícia")
+    ifood = Resultado("https://www.ifood.com.br/delivery/itai-sp/pizzaria-ficticia-centro/abc", "Pizzaria Fictícia")
     _verificador(listas, _fixo(ifood))(conn, lead)
     row = db.get_lead(conn, lead["id"])
     assert row["status"] == db.NOVO and row["oferta"] == "sem_site"
@@ -106,10 +106,10 @@ def test_directory_is_ignored(conn, listas):
 
 
 def test_name_mismatch_changes_nothing(conn, listas):
-    lead = _lead(conn, listas, title="Pizzaria Antônia")
+    lead = _lead(conn, listas, title="Pizzaria Fictícia")
     outros = (Resultado("https://www.instagram.com/bigpizzamagu/"),
               Resultado("https://anota.ai/bigpizzamagu", "Big Pizza Magu - Itaí"),
-              Resultado("https://g1.globo.com/sp/pizzaria-antonia-itai"))
+              Resultado("https://g1.globo.com/sp/pizzaria-ficticia-itai"))
     _verificador(listas, _fixo(*outros))(conn, lead)
     row = db.get_lead(conn, lead["id"])
     assert row["status"] == db.NOVO and row["oferta"] == "sem_site" and row["site"] is None
@@ -117,23 +117,23 @@ def test_name_mismatch_changes_nothing(conn, listas):
 
 
 def test_own_site_makes_lead_tem_site(conn, listas):
-    lead = _lead(conn, listas, title="Pizzaria Antônia - Delivery")
-    site = Resultado("https://www.pizzariaantonia.com.br/", "Pizzaria Antônia")
-    ig = Resultado("https://www.instagram.com/pizzaria_antonia_/")
+    lead = _lead(conn, listas, title="Pizzaria Fictícia - Delivery")
+    site = Resultado("https://www.pizzariaficticia.com.br/", "Pizzaria Fictícia")
+    ig = Resultado("https://www.instagram.com/pizzaria_ficticia_/")
     _verificador(listas, _fixo(ig, site))(conn, lead)
     row = db.get_lead(conn, lead["id"])
     assert row["oferta"] == "tem_site" and row["site"] == site.url
 
 
 def test_social_does_not_downgrade_lead_with_site(conn, listas):
-    lead = _lead(conn, listas, title="Pizzaria Antônia", website="https://pizzariaantonia.com.br")
-    _verificador(listas, _fixo(Resultado("https://www.instagram.com/pizzaria_antonia_/")))(conn, lead)
+    lead = _lead(conn, listas, title="Pizzaria Fictícia", website="https://pizzariaficticia.com.br")
+    _verificador(listas, _fixo(Resultado("https://www.instagram.com/pizzaria_ficticia_/")))(conn, lead)
     row = db.get_lead(conn, lead["id"])
-    assert row["oferta"] == "tem_site" and row["site"] == "https://pizzariaantonia.com.br"
+    assert row["oferta"] == "tem_site" and row["site"] == "https://pizzariaficticia.com.br"
 
 
 def test_network_error_changes_nothing(conn, listas, caplog):
-    lead = _lead(conn, listas, title="Pizzaria Antônia")
+    lead = _lead(conn, listas, title="Pizzaria Fictícia")
 
     def boom(q):
         raise http.NetworkError("bloqueado")
@@ -158,7 +158,7 @@ def test_stops_searching_after_repeated_blocks(conn, listas):
 
 
 def test_pauses_between_searches(conn, listas):
-    a = _lead(conn, listas, title="Pizzaria Antônia", phone="(14) 99123-0001")
+    a = _lead(conn, listas, title="Pizzaria Fictícia", phone="(14) 99123-0001")
     b = _lead(conn, listas, title="Big Pizza Magu", phone="(14) 99123-0002")
     pausas = []
     v = Verificador(listas, buscar_fn=_fixo(), sleep=pausas.append, rng=random.Random(0))
@@ -168,7 +168,7 @@ def test_pauses_between_searches(conn, listas):
 
 
 def test_checar_leads_skips_already_checked(conn, listas):
-    _lead(conn, listas, title="Pizzaria Antônia", phone="(14) 99123-0001")
+    _lead(conn, listas, title="Pizzaria Fictícia", phone="(14) 99123-0001")
     _lead(conn, listas, title="Big Pizza Magu", phone="(14) 99123-0002")
     chamadas = []
     v = _verificador(listas, lambda n, c: chamadas.append(n) or [])
@@ -178,10 +178,10 @@ def test_checar_leads_skips_already_checked(conn, listas):
 
 
 def test_build_queue_checks_presence_and_skips_discarded(conn, listas, templates, rules):
-    _lead(conn, listas, title="Pizzaria Antônia", phone="(14) 99123-0001", review_count="500")
+    _lead(conn, listas, title="Pizzaria Fictícia", phone="(14) 99123-0001", review_count="500")
     _lead(conn, listas, title="Big Pizza Magu", phone="(14) 99123-0002", review_count="10")
-    anota = Resultado("https://anota.ai/pizzariaantonia", "Pizzaria Antônia | Itaí")
-    v = _verificador(listas, lambda n, c: [anota] if "Antônia" in n else [])
+    anota = Resultado("https://anota.ai/pizzariaficticia", "Pizzaria Fictícia | Itaí")
+    v = _verificador(listas, lambda n, c: [anota] if "Fictícia" in n else [])
     res = fq.build_queue(conn, templates, rules, NOW, size=8, followup_days=3, rng=random.Random(1),
                          checar_presenca=v)
     assert res.primeiras == 1
@@ -192,7 +192,7 @@ def test_build_queue_checks_presence_and_skips_discarded(conn, listas, templates
 
 
 def test_build_queue_without_checker_does_not_search(conn, listas, templates, rules):
-    _lead(conn, listas, title="Pizzaria Antônia")
+    _lead(conn, listas, title="Pizzaria Fictícia")
     res = fq.build_queue(conn, templates, rules, NOW, size=8, followup_days=3, rng=random.Random(1))
     assert res.primeiras == 1
     assert db.get_lead(conn, 1)["presenca_checada_em"] is None

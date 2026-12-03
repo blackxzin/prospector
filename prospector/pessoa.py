@@ -46,12 +46,12 @@ _SINGULAR_RE = [(re.compile(p), r) for p, r in _SINGULAR]
 def is_individual(nome: str | None) -> bool:
     """Tem cargo/tratamento no nome (Psicóloga, Dra.) e nenhuma palavra de empresa."""
     text = fold(nome or "")
-    head = re.split(r"\s*[-–|:]\s*", text, maxsplit=1)[0]   # 'Amanda Cassu- Psicóloga Clínica': a empresa só vale antes do traço
+    head = re.split(r"\s*[-–|:]\s*", text, maxsplit=1)[0]   # 'Bruna Teste- Psicóloga Clínica': a empresa só vale antes do traço
     return bool(_TEM_CARGO.search(text)) and not _EMPRESA.search(head)
 
 
 def individual_name(nome: str) -> str:
-    """'Psicóloga Larissa Noveli' -> 'Larissa Noveli'; 'Dra.Thaina Cassu' -> 'Dra. Thaina Cassu'; 'Ana - Psicóloga' -> 'Ana'."""
+    """'Psicóloga Carla Modelo' -> 'Carla Modelo'; 'Dra.Paula Teste' -> 'Dra. Paula Teste'; 'Ana - Psicóloga' -> 'Ana'."""
     out = _RESTO_DEPOIS_TRACO.sub("", nome.strip())
     out = re.sub(r"\b(dra?|doutora?)\.(?=\S)", lambda m: m.group(0) + " ", out, flags=re.IGNORECASE)
     stripped = _PROFISSAO.sub("", out).strip()

@@ -23,7 +23,7 @@ def test_first_message_is_short_personal_and_asks_who_to_talk_to(templates, offe
             "oferta": offer, "cidade": "Itaí"}
     for seed in range(20):
         text = templates.first_message(lead, NOW, TZ, random.Random(seed))
-        assert text.endswith("?") and "Lucas" in text and "Felipe" in text and "Campinas e região" in text
+        assert text.endswith("?") and "Lucas" in text and "Felipe" in text and "desenvolvedores" in text
         assert "http" not in text and "vercel" not in text          # sem link na 1ª mensagem
         assert len(text.split()) <= 50                              # curta
         assert "{" not in text and "  " not in text and "Delivery" not in text
@@ -138,8 +138,8 @@ def test_no_followup_for_who_replied(conn, listas, templates, rules):
 
 
 def test_clean_name_drops_trailing_city():
-    assert clean_name("Yaki Burguer Itai", "Itaí") == "Yaki Burguer"
-    assert clean_name("Restaurante Zacota Avare", "Avaré") == "Restaurante Zacota"
+    assert clean_name("Teste Burguer Itai", "Itaí") == "Teste Burguer"
+    assert clean_name("Restaurante Modelo Avare", "Avaré") == "Restaurante Modelo"
     assert clean_name("Pizzaria Itaí", "Itaí") == "Pizzaria Itaí"  # sobraria uma palavra só
     assert clean_name("Bar do Zé", "Itaí") == "Bar do Zé"
     assert clean_name("Lanches Salto do Itararé", "Salto do Itararé") == "Lanches Salto do Itararé"

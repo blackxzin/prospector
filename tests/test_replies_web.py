@@ -254,7 +254,7 @@ def test_auto_reply_does_not_downgrade_interest(conn, listas):
 
 
 @pytest.mark.parametrize("text", [
-    "PENSOU NO DELIVERY ➡️ PALÁCIO DO SORVETE EXPRESS 14996302122 loja 2. Na loja 1 aqui NÃO FAZEMOS ENTREGAS",
+    "PENSOU NO DELIVERY ➡️ SORVETERIA EXEMPLO EXPRESS 14999990000 loja 2. Na loja 1 aqui NÃO FAZEMOS ENTREGAS",
     "Nosso atendimento é exclusivamente presencial garantindo que cada produto seja preparado e servido "
     "com a qualidade e o frescor que você merece. Não fazemos entregas.",
     "Oi, tudo bem? Hoje não temos mais pizza de calabresa mas o resto do cardápio está disponível, quer ver?",
