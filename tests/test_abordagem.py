@@ -87,14 +87,14 @@ def test_review_quote_and_handle_appear_when_available(pt):
     assert any("“Melhor pizza da cidade”" in t for t in texts) and any("@pizzariabella" in t for t in texts)
 
 
-def test_every_brazil_message_introduces_the_duo_from_campinas_and_never_names_the_city(pt):
+def test_every_brazil_message_introduces_the_duo_without_naming_any_city(pt):
     for cidade in ("Itaí", "Avaré", "Campinas", None):
         for offer in ("sem_site", "so_social", "tem_site", "site_problema"):
             lead = {"nome": "Bella", "oferta": offer, "nota": 4.7, "avaliacoes": 90, "categoria": "Pizzaria",
                     "cidade": cidade, "site_problemas": "o site está fora do ar"}
             for seed in range(25):
                 text = pt.first_message(lead, NOW, TZ, random.Random(seed))
-                assert "Eu e o Felipe somos desenvolvedores de Campinas e região" in text
+                assert "Eu e o Felipe somos desenvolvedores." in text
                 assert "Itaí" not in text and "aqui da região" not in text and "de None" not in text
 
 

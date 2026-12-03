@@ -40,6 +40,8 @@ vitrine:
   padrao: "os serviços"
   por_categoria:
     # barbearia antes da comida: "bar" da lista de comida casaria com "barbearia"
+    - palavras: [tatuagem, tattoo, tatuador, piercing]
+      texto: "os trabalhos e o portfólio"
     - palavras: [salão, salao, barbearia, beleza, estética, estetica, manicure, cabeleireiro, sobrancelha]
       texto: "os serviços e preços"
     - palavras: [pizza, restaurante, lanch, hamburg, esfih, burger, açaí, acai, sorvete, padaria, confeitaria, doceria, bar, café, cafe, marmita, comida, delivery, esfiha, sushi, japon, churrasc, pastel]
@@ -54,7 +56,7 @@ vitrine:
 # Variáveis extras: {quem} (apresentação da dupla), {nota_boa}, {avaliacao} (frase curta de uma avaliação
 # de 5 estrelas) e {arroba} (Instagram). A variação que usa uma delas só entra no sorteio se o lead tiver o dado.
 # Apresentação da dupla (não cite a cidade de vocês): vai em toda primeira mensagem do Brasil.
-quem: "Eu e o Felipe somos desenvolvedores de Campinas e região."
+quem: "Eu e o Felipe somos desenvolvedores."
 
 primeira:
   sem_site:

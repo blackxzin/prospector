@@ -468,6 +468,27 @@ def cmd_lote(app: App, args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_exemplo(app: App, args: argparse.Namespace) -> int:
+    """Grava leads/<slug>.json no repositório de exemplos a partir de um lead do banco."""
+    from . import exemplo
+    row = app.conn.execute("SELECT * FROM leads WHERE id = ?", (args.lead,)).fetchone()
+    if not row:
+        print(f"Lead {args.lead} não encontrado.", file=sys.stderr)
+        return 1
+    portfolio = str(app.templates.data.get("portfolio") or "")
+    pasta = Path(args.pasta).expanduser()
+    try:
+        dados = exemplo.montar(row, portfolio, args.modelo)
+        destino = exemplo.gravar(dados, pasta, forcar=args.forcar)
+    except (ValueError, FileExistsError) as exc:
+        print(str(exc), file=sys.stderr)
+        return 1
+    print(f"Gravado: {destino}")
+    print(f"Modelo: {dados['modelo']} · avaliações escolhidas: {len(dados['reviews'])}")
+    print("Falta: Instagram (logo, fotos, @) em leads/" + dados["slug"] + "/ e no JSON; depois: node scripts/build.mjs " + dados["slug"])
+    return 0
+
+
 def cmd_proposta(app: App, args: argparse.Namespace) -> int:
     from . import finance as fin
     proj = fin.project(app.conn, args.projeto)
@@ -853,6 +874,13 @@ def build_parser() -> argparse.ArgumentParser:
     a.add_argument("--nicho", help="roda só as buscas deste nicho do nichos.yaml nas cidades do buscas.yaml")
     a.add_argument("--nicho-do-dia", action="store_true", help="idem, para o nicho do dia")
     a.set_defaults(fn=cmd_lote)
+
+    a = sub.add_parser("exemplo", help="gera o JSON do site de exemplo de um lead (repositório exemplos-novatech)")
+    a.add_argument("lead", type=int)
+    a.add_argument("--modelo", help="força o modelo (tatuagem, imobiliaria)")
+    a.add_argument("--pasta", default="~/workproject/exemplos-novatech")
+    a.add_argument("--forcar", action="store_true", help="sobrescreve o JSON se já existir")
+    a.set_defaults(fn=cmd_exemplo)
 
     a = sub.add_parser("proposta", help="gera a proposta em PDF de um projeto")
     a.add_argument("projeto", type=int)

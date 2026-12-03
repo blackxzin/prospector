@@ -62,3 +62,18 @@ nichos:
     buscas: []
     categorias: [pizza, restaurante, lanch, hamburg, esfih, sorvet, padaria, confeit, acai, bar, cafe, churrasc, sushi, pastel, marmit, delivery, comida, doceria, pesqueiro, pousada, hotel]
     dor: ""
+  tatuagem:
+    nome: Estúdios de tatuagem
+    buscas: [estúdio de tatuagem, tatuador]
+    categorias: [tatuag, tattoo, tatuador, piercing]
+    dor: "Quando alguém manda uma ideia no WhatsApp pedindo orçamento de tatuagem, quem responde enquanto vocês estão tatuando?"
+  planejados:
+    nome: Móveis planejados, marcenarias e vidraçarias
+    buscas: [móveis planejados, marcenaria, vidraçaria, marmoraria]
+    categorias: [planejad, marcenar, moveis sob medida, vidracar, vidros, box, marmorar, granito, esquadria, serralher]
+    dor: "Quando alguém manda a medida no WhatsApp pedindo orçamento e vocês estão na montagem, quem responde?"
+  solar:
+    nome: Energia solar
+    buscas: [energia solar, instalação de painel solar]
+    categorias: [solar, fotovolt, energia renovavel, painel solar]
+    dor: "Quando alguém manda a conta de luz no WhatsApp pedindo orçamento e vocês estão na instalação, quem responde?"
